@@ -36,19 +36,25 @@ flowchart LR
     A[🧑 User enters<br>TSLA, AAPL, NVDA] --> B[Front end<br>index.js]
     B -->|ticker + dates| C[polygon-worker<br>Cloudflare Worker]
     C -->|secret API key| D[(Polygon.io<br>stock prices)]
-    B -->|prices + prompt| E[openai-worker<br>Cloudflare Worker]
+    B -->|stock prices| E[openai-worker<br>Cloudflare Worker]
     E -->|AI binding via<br>AI Gateway| F[🤖 Workers AI<br>Llama 3.3 70B]
     F -->|report| B
 ```
 
 1. **Pick tickers.** Add up to three stock symbols (for example `TSLA` for Tesla or `AAPL` for Apple).
 2. **Fetch prices.** For each ticker, the front end asks the **Polygon Worker** for the last few days of prices. The Worker holds the Polygon API key as a secret, so it never reaches the browser.
-3. **Write the report.** The prices go to the **AI Worker** with a system prompt ("You are a trading guru...") and a couple of example reports. The examples teach the model Dave's over-the-top style, a technique called *few-shot prompting*.
+3. **Write the report.** The prices go to the **AI Worker**, which adds a system prompt ("You are a trading guru...") and a couple of example reports. The examples teach the model Dave's over-the-top style, a technique called *few-shot prompting*.
 4. **Show it.** The AI Worker calls Cloudflare **Workers AI** through its built-in binding, routed through **AI Gateway** for logging and analytics. The report then appears on the page.
 
 ### Why use Workers?
 
 Anything in front-end JavaScript can be read by anyone who opens the page. Putting the API calls in Cloudflare Workers keeps the keys and the AI access on the server side, out of the browser.
+
+The Workers are also locked down:
+
+- **The prompt lives in the AI Worker.** The page sends only stock data, so the Worker can't be used as a free general-purpose chatbot.
+- **Only this site's origin is allowed (CORS),** so other websites can't call the Workers from their visitors' browsers.
+- **Inputs are validated.** Tickers must be 1–5 capital letters, dates must be `YYYY-MM-DD`, and the stock data has a size limit.
 
 ---
 
