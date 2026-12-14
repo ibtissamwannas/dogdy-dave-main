@@ -1,7 +1,7 @@
 # Files in this folder that should NOT be published on the website
-.git
-.wrangler
-node_modules
+.git/
+.wrangler/
+node_modules/
 wrangler.jsonc
 .assetsignore
 README.md

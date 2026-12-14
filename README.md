@@ -10,6 +10,8 @@ Pick up to three stock tickers, and Dodgy Dave fetches their latest prices and w
 
 *Always correct 15% of the time!*
 
+### [🚀 Try the live demo](https://dogdy-dave-main.open-ai5.workers.dev/)
+
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-F38020?logo=cloudflare&logoColor=white)
 ![Workers AI](https://img.shields.io/badge/Workers_AI-Llama_3.3_70B-F38020?logo=cloudflare&logoColor=white)
@@ -58,6 +60,14 @@ Anything in front-end JavaScript can be read by anyone who opens the page. Putti
 | Stock data | [Polygon.io](https://polygon.io) aggregates API, proxied by a Cloudflare Worker |
 | AI | [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/) (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`) |
 | Observability | [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/) |
+
+---
+
+## Live demo
+
+**👉 [dogdy-dave-main.open-ai5.workers.dev](https://dogdy-dave-main.open-ai5.workers.dev/)**
+
+The site is a static Cloudflare Worker (see [`wrangler.jsonc`](wrangler.jsonc)). It deploys automatically on every push to `main`.
 
 ---
 
