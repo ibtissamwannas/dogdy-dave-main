@@ -19,12 +19,15 @@ header {
 }
 
 header img {
-    width: 340px;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
 }
 
 main {
     display: flex;
     justify-content: center;
+    padding: 0 1em;
 }
 
 /* Panels */
@@ -32,16 +35,20 @@ main {
 .action-panel, .output-panel {
     line-height: 1.4em;
     display: flex;
-    height: 350px;
+    width: 100%;
+    max-width: 500px;
+    min-height: 350px;
     flex-direction: column;
     justify-content: space-around;
     align-items: center;
-    margin: 1.5em 2em;
+    gap: 1em;
+    margin: 1.5em 0;
 }
 
 .output-panel {
     display: none;
     justify-content: flex-start;
+    min-height: auto;
     border: 2px solid;
     padding: 1em 2em;
 }
@@ -50,12 +57,12 @@ main {
     display: none;
     flex-direction: column;
     justify-content: space-around;
-    height: 400px;
+    min-height: 400px;
     text-align: center;
 }
 
-.output-panel p{
-    overflow-y: scroll;
+.loading-panel img {
+    max-width: 60vw;
 }
 
 /* text */
@@ -78,14 +85,18 @@ p.tag-line {
 
 .ticker-choice-display {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
-    height: 3em; 
+    min-height: 3em;
+    margin: 0;
 }
 
 /* controls */
 
 form {
-    width: 360px;
+    width: 100%;
+    max-width: 360px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -102,9 +113,12 @@ label {
 .form-input-control {
     display: flex;
     width: 70%;
+    min-width: 220px;
 }
 
 input[type="text"] {
+    flex: 1;
+    min-width: 0;
     padding: 1em;
     border: 2px solid black;
     border-right: none;
@@ -128,6 +142,7 @@ input[type="text"] {
 
 .generate-report-btn {
     width: 70%;
+    min-width: 220px;
     padding: 1em 1.5em;
     cursor: pointer;
     font-family: 'Poppins', sans;
@@ -159,13 +174,16 @@ input[type="text"] {
 footer {
     font-size: 14px;
     text-align: center;
+    padding: 0 1em 1.5em;
 }
 
-/* stop ugly scroll bar on some browsers */
-.output-panel p::-webkit-scrollbar {
-    display: none;
-}
+/* small phones: tighter spacing */
+@media (max-width: 400px) {
+    .output-panel {
+        padding: 1em 1.2em;
+    }
 
-.output-panel p::-moz-scrollbar {
-    display: none;
+    .generate-report-btn {
+        letter-spacing: .05em;
+    }
 }
