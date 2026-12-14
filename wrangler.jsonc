@@ -1,0 +1,9 @@
+{
+	"$schema": "https://unpkg.com/wrangler/config-schema.json",
+	"name": "dogdy-dave-main",
+	"compatibility_date": "2026-12-08",
+	// Static site: serve the files in this folder as they are (no build step)
+	"assets": {
+		"directory": "."
+	}
+}
